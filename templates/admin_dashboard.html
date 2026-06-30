@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<hr>
+
+<!-- Dashboard Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-warning h-100">
+            <div class="card-body text-center">
+                <h4>Pending</h4>
+                <h1>{{ pending }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-primary h-100">
+            <div class="card-body text-center">
+                <h4>Assigned</h4>
+                <h1>{{ assigned }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-info h-100">
+            <div class="card-body text-center">
+                <h4>In Progress</h4>
+                <h1>{{ in_progress }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-success h-100">
+            <div class="card-body text-center">
+                <h4>Completed</h4>
+                <h1>{{ completed }}</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Recent Requests -->
+
+<div class="card">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">Recent Requests</h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Request No.</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th width="260">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for request in requests %}
+
+                    <tr>
+
+                        <td>{{ request.request_number }}</td>
+
+                        <td>{{ request.location_name }}</td>
+
+                        <td>
+
+                            {% if request.priority == "High" %}
+                                <span class="badge bg-danger">
+                                    High
+                                </span>
+
+                            {% elif request.priority == "Medium" %}
+                                <span class="badge bg-warning text-dark">
+                                    Medium
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-success">
+                                    Low
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if request.status == "Pending" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif request.status == "Assigned" %}
+
+                                <span class="badge bg-primary">
+                                    Assigned
+                                </span>
+
+                            {% elif request.status == "In Progress" %}
+
+                                <span class="badge bg-info text-dark">
+                                    In Progress
+                                </span>
+
+                            {% elif request.status == "Work Completed" %}
+
+                                <span class="badge bg-info text-dark">
+                                    Work Completed
+                                </span>
+
+                            {% elif request.status == "Pending Security Approval" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending Security Approval
+                                </span>
+
+                            {% elif request.status == "Completed" %}
+
+                                <span class="badge bg-success">
+                                    Completed
+                                </span>
+
+                            {% elif request.status == "Rejected" %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    {{ request.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <!-- View -->
+
+                            <a
+                                href="{{ url_for('barricade.request_details', request_id=request.id) }}"
+                                class="btn btn-success btn-sm">
+
+                                View
+
+                            </a>
+
+                            <!-- Pending -->
+
+                            {% if request.status == "Pending" %}
+
+                                <a
+                                    href="{{ url_for('admin.assign_committee', request_id=request.id) }}"
+                                    class="btn btn-warning btn-sm">
+
+                                    Assign
+
+                                </a>
+
+                            <!-- Assigned -->
+
+                            {% elif request.status == "Assigned" %}
+
+                                <a
+                                    href="{{ url_for('admin.monitor_committee', request_id=request.id) }}"
+                                    class="btn btn-primary btn-sm">
+
+                                    Monitor
+
+                                </a>
+
+                            <!-- In Progress -->
+
+                            {% elif request.status == "In Progress" %}
+
+                                <a
+                                    href="{{ url_for('admin.monitor_committee', request_id=request.id) }}"
+                                    class="btn btn-info btn-sm">
+
+                                    Monitor
+
+                                </a>
+
+                            <!-- Completed -->
+
+                            {% elif request.status == "Pending Security Approval" %}
+
+                                <a
+                                    href="{{ url_for('barricade.request_details', request_id=request.id) }}"
+                                    class="btn btn-warning btn-sm">
+
+                                    Security Approval
+
+                                </a>
+
+                            {% elif request.status == "Completed" %}
+
+                                <button
+                                    class="btn btn-success btn-sm"
+                                    disabled>
+
+                                    Completed
+
+                                </button>
+
+                            {% elif request.status == "Rejected" %}
+
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    disabled>
+
+                                    Rejected
+
+                                </button>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block navbar %}{% endblock %}
+
+{% block sidebar %}{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Login page has no sidebar/navbar — let content fill the full viewport */
+    .wrapper { display: block; }
+    .content { margin-left: 0 !important; padding: 0 !important; }
+</style>
+
+<div class="container-fluid vh-100">
+
+    <div class="row h-100 g-0">
+
+        <!-- ================================= -->
+        <!-- LEFT PANEL -->
+        <!-- ================================= -->
+
+        <div class="col-lg-7 d-none d-lg-block p-0">
+
+            <div class="position-relative h-100">
+
+                <!-- Background Image -->
+                <img
+                    src="{{ url_for('static', filename='images/ongcrig.png') }}"
+                    class="w-100 h-100"
+                    style="object-fit:cover; object-position:center 35%;"
+                >
+
+                <!-- Dark Overlay -->
+                <div
+                    class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background:rgba(0,0,0,.55);">
+                </div>
+
+                <!-- Content -->
+                <div
+                    class="position-absolute top-50 start-50 translate-middle text-white px-5"
+                    style="width:85%;">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ongc_logo.png') }}"
+                        height="95"
+                        class="mb-4"
+                    >
+
+                    <h1 class="fw-bold display-5">
+                        ONGC Barricade Monitoring System
+                    </h1>
+
+                    <p class="lead mt-3">
+                        Enterprise Workflow Portal for digital barricade
+                        request management, committee monitoring,
+                        work tracking and security approval across
+                        ONGC installations.
+                    </p>
+
+                    <hr class="border-light">
+
+                    <div class="row mt-4">
+
+                        <div class="col-6">
+                            <p class="mb-2">✅ Digital Workflow</p>
+                            <p class="mb-2">✅ Committee Assignment</p>
+                            <p class="mb-2">✅ Work Monitoring</p>
+                        </div>
+
+                        <div class="col-6">
+                            <p class="mb-2">✅ Security Approval</p>
+                            <p class="mb-2">✅ Notifications</p>
+                            <p class="mb-2">✅ Dashboard Analytics</p>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-5">
+                        <small class="text-light">
+                            Oil and Natural Gas Corporation Limited
+                            <br>
+                            Enterprise Workflow Portal
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- LOGIN -->
+        <!-- ================================= -->
+
+        <div class="col-lg-5 col-12 d-flex justify-content-center align-items-center bg-light">
+
+            <div class="card shadow-lg border-0 my-4"
+                 style="width:480px; max-width:90%; border-radius:20px;">
+
+                <div class="card-header bg-info text-center py-3">
+                    <h2 class="text-white mb-0">Login</h2>
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form method="POST">
+
+                        <div class="mb-4">
+                            <label class="form-label">CPF Number</label>
+                            <input
+                            type="text"
+                            name="cpf_number"
+                            class="form-control form-control-lg"
+                            placeholder="Enter CPF Number"
+                            required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <input
+                                type="password"
+                                name="password"
+                                class="form-control form-control-lg"
+                                required>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <small class="text-muted">
+                            ONGC Barricade Monitoring System
+                            <br>
+                            Enterprise Workflow Portal
+                            <br>
+                            Version 1.0
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

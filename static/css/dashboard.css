@@ -1,0 +1,150 @@
+/* ==========================================
+   Dashboard
+========================================== */
+
+.dashboard-title{
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-title h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.dashboard-title p{
+
+    color:var(--text-light);
+
+    margin-top:8px;
+
+}
+
+.kpi-card{
+
+    background:var(--surface);
+
+    border-radius:18px;
+
+    padding:22px;
+
+    box-shadow:var(--shadow);
+
+    border:none;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.kpi-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:26px;
+
+    color:white;
+
+}
+
+.kpi-info h6{
+
+    color:var(--text-light);
+
+    margin-bottom:10px;
+
+}
+
+.kpi-info h2{
+
+    margin:0;
+
+    font-size:36px;
+
+}
+
+.total{
+
+    background:#2563EB;
+
+}
+
+.pending{
+
+    background:#F59E0B;
+
+}
+
+.assigned{
+
+    background:#06B6D4;
+
+}
+
+.progress{
+
+    background:#8B5CF6;
+
+}
+
+.completed{
+
+    background:#22C55E;
+
+}
+
+.filter-card{
+
+    background:var(--surface);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    margin-top:30px;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.table-card{
+
+    background:var(--surface);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+
+}
+

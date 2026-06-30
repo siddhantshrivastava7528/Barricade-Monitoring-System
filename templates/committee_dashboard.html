@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Committee Dashboard</h1>
+
+<hr>
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card border-primary">
+
+<div class="card-body text-center">
+
+<h5>Assigned</h5>
+
+<h2>{{ assigned }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-warning">
+
+<div class="card-body text-center">
+
+<h5>In Progress</h5>
+
+<h2>{{ progress }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-success">
+
+<div class="card-body text-center">
+
+<h5>Completed</h5>
+
+<h2>{{ completed }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header bg-success text-white">
+
+My Assigned Requests
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Request No.</th>
+
+<th>Location</th>
+
+<th>Priority</th>
+
+<th>Status</th>
+
+<th>Due Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for assignment in assignments %}
+
+<tr>
+
+<td>
+
+{{ assignment.barricade.request_number }}
+
+</td>
+
+<td>
+
+{{ assignment.barricade.location_name }}
+
+</td>
+
+<td>
+
+{% if assignment.barricade.priority=="High" %}
+
+<span class="badge bg-danger">
+
+High
+
+</span>
+
+{% elif assignment.barricade.priority=="Medium" %}
+
+<span class="badge bg-warning text-dark">
+
+Medium
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+Low
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<span class="badge bg-primary">
+
+{{ assignment.barricade.status }}
+
+</span>
+
+</td>
+
+<td>
+
+{{ assignment.due_date }}
+
+</td>
+
+<td>
+
+<a
+
+href="{{ url_for('committee.request_details',
+request_id=assignment.barricade.id) }}"
+
+class="btn btn-success btn-sm">
+
+Open
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

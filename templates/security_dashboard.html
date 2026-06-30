@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+Head Security Dashboard
+
+</h2>
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-warning shadow">
+
+            <div class="card-body text-center">
+
+                <h6>Pending Approval</h6>
+
+                <h2>{{ pending }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card border-success shadow">
+
+            <div class="card-body text-center">
+
+                <h6>Approved</h6>
+
+                <h2>{{ approved }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card border-danger shadow">
+
+            <div class="card-body text-center">
+
+                <h6>Returned</h6>
+
+                <h2>{{ returned }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+Requests Awaiting Security Approval
+
+</div>
+
+<div class="card-body">
+    <form method="GET">
+
+        <div class="row mb-4">
+        
+        <div class="col-md-4">
+        
+        <input
+        type="text"
+        class="form-control"
+        name="search"
+        placeholder="Search Request Number"
+        value="{{ request.args.get('search','') }}">
+        
+        </div>
+        
+        <div class="col-md-3">
+        
+        <select
+        class="form-select"
+        name="department">
+        
+        <option value="">All Departments</option>
+        
+        <option>Production</option>
+        <option>Mechanical</option>
+        <option>Electrical</option>
+        <option>Civil</option>
+        <option>Instrumentation</option>
+        <option>HSE</option>
+        <option>Security</option>
+        <option>Finance</option>
+        <option>IT</option>
+        
+        </select>
+        
+        </div>
+        
+        <div class="col-md-3">
+        
+        <select
+        class="form-select"
+        name="priority">
+        
+        <option value="">All Priority</option>
+        
+        <option>High</option>
+        
+        <option>Medium</option>
+        
+        <option>Low</option>
+        
+        </select>
+        
+        </div>
+        
+        <div class="col-md-2">
+        
+        <button
+        class="btn btn-primary w-100">
+        
+        Filter
+        
+        </button>
+        
+        </div>
+        
+        </div>
+        
+        </form>
+
+        <div class="mb-3 text-end">
+
+            <a
+            href="#"
+            class="btn btn-success">
+            
+            <i class="fa-solid fa-file-excel"></i>
+            
+            Export Excel
+            
+            </a>
+            
+            </div>
+
+{% if requests %}
+
+<table class="table table-hover table-bordered align-middle w-100">
+
+<thead>
+
+<tr>
+
+    <th>Request No</th>
+    <th>Location</th>
+    <th>Department</th>
+    <th>Priority</th>
+    <th>Date</th>
+    <th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for req in requests %}
+
+<tr>
+
+<td>{{ req.request_number }}</td>
+
+<td>{{ req.location_name }}</td>
+
+<td>{{ req.department }}</td>
+
+<td>{{ req.priority }}</td>
+
+<td>
+
+<a
+
+href="{{ url_for('barricade.request_details',
+request_id=req.id) }}"
+
+class="btn btn-primary btn-sm">
+
+Review
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-success">
+
+No requests are pending Security approval.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

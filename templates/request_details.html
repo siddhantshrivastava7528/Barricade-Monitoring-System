@@ -1,0 +1,630 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>
+
+    <i class="fa-solid fa-file-circle-check me-2 text-primary"></i>
+    
+    Request Details
+    
+    </h3>
+
+<hr>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="30%">Request Number</th>
+                <td>{{ barricade.request_number }}</td>
+            </tr>
+
+            <tr>
+                <th>Location</th>
+                <td>{{ barricade.location_name }}</td>
+            </tr>
+
+            <tr>
+                <th>District</th>
+                <td>{{ barricade.district }}</td>
+            </tr>
+
+            <tr>
+                <th>Division</th>
+                <td>{{ barricade.revenue_division }}</td>
+            </tr>
+
+            <tr>
+                <th>Mandal</th>
+                <td>{{ barricade.mandal }}</td>
+            </tr>
+
+            <tr>
+                <th>Village</th>
+                <td>{{ barricade.village }}</td>
+            </tr>
+
+            <tr>
+                <th>Issue Description</th>
+                <td>{{ barricade.issue_description }}</td>
+            </tr>
+
+            <tr>
+                <th>Priority</th>
+                <td>
+
+                    {% if barricade.priority == "High" %}
+                        <span class="badge bg-danger">High</span>
+
+                    {% elif barricade.priority == "Medium" %}
+                        <span class="badge bg-warning text-dark">Medium</span>
+
+                    {% else %}
+                        <span class="badge bg-success">Low</span>
+
+                    {% endif %}
+
+                </td>
+            </tr>
+            <tr>
+                <th>Department</th>
+            
+                <td>
+            
+                    <span class="badge bg-primary">
+            
+                        {{ barricade.department }}
+            
+                    </span>
+            
+                </td>
+            
+            </tr>
+            <tr>
+                <th>Status</th>
+
+                <td>
+
+                    {% if barricade.status == "Pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+
+                    {% elif barricade.status == "Assigned" %}
+                        <span class="badge bg-primary">Assigned</span>
+
+                    {% elif barricade.status == "In Progress" %}
+                        <span class="badge bg-info text-dark">In Progress</span>
+
+                    {% elif barricade.status == "Work Completed" %}
+                        <span class="badge bg-info text-dark">Work Completed</span>
+
+                    {% elif barricade.status == "Awaiting Security Approval" %}
+                        <span class="badge bg-warning text-dark">Awaiting Security Approval</span>
+
+                    {% elif barricade.status == "Returned to Department" %}
+                    <span class="badge bg-danger">
+                    Returned to Department
+                    </span>
+                    {% elif barricade.status == "Completed" %}
+                        <span class="badge bg-success">Completed</span>
+
+                    {% elif barricade.status == "Rejected" %}
+                        <span class="badge bg-danger">Rejected</span>
+
+                    {% else %}
+                        {{ barricade.status }}
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% if assignment %}
+
+            <tr>
+                <th>Assigned To</th>
+                <td>{{ assignment.chairperson.username }}</td>
+            </tr>
+
+            <tr>
+                <th>Assigned By</th>
+                <td>{{ assignment.assigned_user.username }}</td>
+            </tr>
+
+            <tr>
+                <th>Assigned On</th>
+                <td>{{ assignment.assigned_on.strftime("%d-%m-%Y %H:%M") }}</td>
+            </tr>
+
+            <tr>
+                <th>Due Date</th>
+                <td>{{ assignment.due_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Committee Members</th>
+
+                <td>
+
+                    {% if assignment.members %}
+
+                        {% for member in assignment.members %}
+
+                            {{ member.user.username }}
+
+                            {% if not loop.last %}
+                                ,
+                            {% endif %}
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+                <th>Remarks</th>
+                <td>{{ assignment.remarks or "-" }}</td>
+            </tr>
+
+            {% endif %}
+
+        </table>
+
+        <!-- Committee Actions -->
+
+        {% if current_user.role in ["Committee", "Admin"] %}
+
+            <hr>
+
+            <div class="text-center">
+
+                {% if barricade.status == "Assigned" %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('committee.start_work', request_id=barricade.id) }}">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg">
+
+                        ▶ Start Work
+
+                    </button>
+
+                </form>
+
+                {% elif barricade.status == "In Progress" %}
+
+                    <button
+                        class="btn btn-warning btn-lg"
+                        disabled>
+
+                        Work In Progress
+
+                    </button>
+
+                {% elif barricade.status == "Completed" %}
+
+                    <button
+                        class="btn btn-success btn-lg"
+                        disabled>
+
+                        Work Completed
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<br>
+<a
+
+href="{{ url_for('barricade.print_request', request_id=barricade.id) }}"
+target="_blank"
+class="btn btn-secondary btn-lg">
+
+🖨 Print Request
+
+</a>
+<hr>
+
+<div class="card mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Department Review and Security Approval
+
+    </div>
+
+    <div class="card-body">
+
+        {% if barricade.security_decision %}
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th width="30%">Security Decision</th>
+
+                <td>
+
+                    {% if barricade.security_decision == "Approved" %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif barricade.security_decision == "Rejected" %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>Security Remark</th>
+
+                <td>{{ barricade.security_remark or "-" }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Reviewed By</th>
+
+                <td>
+
+                    {% if barricade.security_reviewed_by_user %}
+                        {{ barricade.security_reviewed_by_user.username }}
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>Reviewed On</th>
+
+                <td>
+
+                    {% if barricade.security_reviewed_at %}
+                        {{ barricade.security_reviewed_at.strftime("%d-%m-%Y %H:%M") }}
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        {% elif can_security_decide %}
+
+        <div class="card shadow border-danger mt-4">
+
+            <div class="card-header bg-danger text-white">
+        
+                <i class="fa-solid fa-shield-halved me-2"></i>
+        
+                Head Security Review
+        
+            </div>
+        
+            <div class="card-body">
+        
+                <form method="POST"
+                      action="{{ url_for('barricade.security_decision',
+                                         request_id=barricade.id) }}">
+        
+                    <div class="mb-3">
+        
+                        <label class="form-label fw-bold">
+        
+                            Security Remarks
+        
+                        </label>
+        
+                        <textarea
+                        class="form-control"
+                        name="security_remark"
+                        rows="5"
+                        required
+                        placeholder="Enter approval / rejection remarks..."></textarea>
+        
+                    </div>
+        
+                    <div class="d-flex flex-wrap gap-3">
+        
+                        <button
+        
+                            name="decision"
+        
+                            value="Approved"
+        
+                            class="btn btn-success">
+        
+                            <i class="fa-solid fa-circle-check me-2"></i>
+        
+                            Approve
+        
+                        </button>
+        
+                        <button
+        
+                            name="decision"
+        
+                            value="Rejected"
+        
+                            class="btn btn-danger">
+        
+                            <i class="fa-solid fa-circle-xmark me-2"></i>
+        
+                            Reject
+        
+                        </button>
+        
+                    </div>
+        
+                </form>
+        
+            </div>
+        
+        </div>
+
+        <div class="card mt-4">
+
+            <div class="card-header bg-secondary text-white">
+        
+                Department Head Remarks
+        
+            </div>
+        
+            <div class="card-body">
+        
+                {{ barricade.department_remark }}
+        
+            </div>
+        
+        </div>
+
+        {% elif barricade.status == "Awaiting Security Approval" %}
+
+        <div class="alert alert-info">
+
+            <strong>Awaiting Head Security Approval</strong>
+
+            <br><br>
+
+            The Department Head has submitted the remark. Head Security can now approve or reject this request.
+
+        </div>
+
+        {% elif can_department_close %}
+
+        <form
+            method="POST"
+            action="{{ url_for('barricade.close_request', request_id=barricade.id) }}">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Department Remark
+
+                </label>
+
+
+                <textarea
+                    class="form-control"
+                    name="department_remark"
+                    rows="4"
+                    required></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                Submit Department Remark
+
+            </button>
+
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-warning">
+
+            <strong>Awaiting Committee Completion</strong>
+
+            <br><br>
+
+            The committee must complete the work before the Department Head can review this request.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<br>
+<div class="card">
+
+    <div class="card-header bg-success text-white">
+
+        Supporting Documents
+
+    </div>
+
+    <div class="card-body">
+
+        {% if documents %}
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>File Name</th>
+                    <th width="150">Download</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for document in documents %}
+
+                <tr>
+
+                    <td>{{ document.original_filename }}</td>
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('barricade.download_document', document_id=document.id) }}"
+                            class="btn btn-primary btn-sm">
+
+                            Download
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <div class="alert alert-info">
+
+                No supporting documents uploaded.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<hr>
+
+<div class="card mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        📜 Request History
+
+    </div>
+
+    <div class="card-body">
+
+        {% if history %}
+
+        <div class="timeline">
+        
+        {% for item in history %}
+        
+        <div class="timeline-item">
+        
+            <div class="timeline-dot"></div>
+        
+            <div class="timeline-content">
+        
+                <h6>
+        
+                    {{ item.action }}
+        
+                </h6>
+        
+                <small class="text-muted">
+        
+                    {{ item.created_at.strftime("%d-%m-%Y %H:%M") }}
+        
+                </small>
+        
+                <br>
+        
+                <strong>
+        
+                    {{ item.user.username }}
+        
+                </strong>
+        
+                <span class="text-muted">
+        
+                    ({{ item.user.role }})
+        
+                </span>
+        
+                {% if item.remarks %}
+        
+                <div class="mt-2">
+        
+                    {{ item.remarks }}
+        
+                </div>
+        
+                {% endif %}
+        
+            </div>
+        
+        </div>
+        
+        {% endfor %}
+        
+        </div>
+        
+        {% else %}
+        
+        <div class="alert alert-info">
+        
+            No history available.
+        
+        </div>
+        
+        {% endif %}
+
+    </div>
+
+</div>
+
+<br>
+
+{% endblock %}

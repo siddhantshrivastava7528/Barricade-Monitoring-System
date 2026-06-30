@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Committee Work
+</h1>
+
+<hr>
+
+<div class="card mb-4">
+
+    <div class="card-header bg-success text-white">
+        Request Summary
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-dark table-bordered">
+
+            <tr>
+                <th width="30%">Request Number</th>
+                <td>{{ request.request_number }}</td>
+            </tr>
+
+            <tr>
+                <th>Location</th>
+                <td>{{ request.location_name }}</td>
+            </tr>
+
+            <tr>
+                <th>District</th>
+                <td>{{ request.district }}</td>
+            </tr>
+
+            <tr>
+                <th>Priority</th>
+                <td>
+
+                    {% if request.priority=="High" %}
+                        <span class="badge bg-danger">High</span>
+
+                    {% elif request.priority=="Medium" %}
+                        <span class="badge bg-warning text-dark">Medium</span>
+
+                    {% else %}
+                        <span class="badge bg-success">Low</span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+                <th>Status</th>
+
+                <td>
+
+                    <span class="badge bg-primary">
+
+                        {{ request.status }}
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+            <tr>
+                <th>Assigned By</th>
+                <td>{{ assignment.assigned_by.username }}</td>
+            </tr>
+
+            <tr>
+                <th>Assigned On</th>
+                <td>{{ assignment.assigned_at.strftime('%d-%m-%Y %H:%M') }}</td>
+            </tr>
+
+            <tr>
+                <th>Due Date</th>
+                <td>{{ assignment.due_date }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<div class="card mb-4">
+
+    <div class="card-header bg-success text-white">
+
+        Work Progress
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Update Status
+
+                </label>
+
+                <select
+                    name="status"
+                    class="form-select">
+
+                    <option
+                        value="Assigned"
+                        {% if request.status=="Assigned" %}selected{% endif %}>
+
+                        Assigned
+
+                    </option>
+
+                    <option
+                        value="In Progress"
+                        {% if request.status=="In Progress" %}selected{% endif %}>
+
+                        In Progress
+
+                    </option>
+
+                    <option
+                        value="Completed"
+                        {% if request.status=="Completed" %}selected{% endif %}>
+
+                        Completed
+
+                    </option>
+
+                    <option
+                        value="Rejected"
+                        {% if request.status=="Rejected" %}selected{% endif %}>
+
+                        Rejected
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Progress Remarks
+
+                </label>
+
+                <textarea
+                    class="form-control"
+                    rows="5"
+                    name="remarks"></textarea>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Upload Supporting Documents
+
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    name="documents"
+                    multiple>
+
+            </div>
+
+
+            <button
+                class="btn btn-success">
+
+                Save Progress
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

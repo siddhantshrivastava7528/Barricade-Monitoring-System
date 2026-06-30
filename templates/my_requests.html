@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>My Barricade Requests</h3>
+
+<hr>
+
+<table class="table table-hover">
+
+<thead class="table-success">
+
+<tr>
+
+<th>Request No.</th>
+<th>Date</th>
+<th>Location</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for request in requests %}
+
+<tr>
+
+<td>{{ request.request_number }}</td>
+
+<td>{{ request.request_date }}</td>
+
+<td>{{ request.location_name }}</td>
+
+<td>
+
+{% if request.priority=="High" %}
+
+<span class="badge bg-danger">
+
+{{ request.priority }}
+
+</span>
+
+{% elif request.priority=="Medium" %}
+
+<span class="badge bg-warning text-dark">
+
+{{ request.priority }}
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+{{ request.priority }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if request.status=="Pending" %}
+
+<span class="badge bg-secondary">
+
+Pending
+
+</span>
+
+{% elif request.status=="Assigned" %}
+
+<span class="badge bg-primary">
+
+Assigned
+
+</span>
+
+{% elif request.status=="In Progress" %}
+
+<span class="badge bg-warning text-dark">
+
+In Progress
+
+</span>
+
+{% elif request.status=="Work Completed" %}
+
+<span class="badge bg-info text-dark">
+
+Work Completed
+
+</span>
+
+{% elif request.status=="Pending Security Approval" %}
+
+<span class="badge bg-warning text-dark">
+
+Pending Security Approval
+
+</span>
+
+{% elif request.status=="Rejected" %}
+
+<span class="badge bg-danger">
+
+Rejected
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+Completed
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+class="btn btn-sm btn-success"
+href="{{ url_for('barricade.request_details', request_id=request.id) }}">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

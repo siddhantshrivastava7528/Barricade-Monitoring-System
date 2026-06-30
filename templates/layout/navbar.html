@@ -1,0 +1,83 @@
+<nav class="navbar custom-navbar">
+
+    <div class="container-fluid">
+
+        <div class="navbar-left">
+
+<div class="navbar-logo">
+
+    <img
+        src="{{ url_for('static', filename='images/ONGC_Logo.png') }}"
+        alt="ONGC Logo">
+
+</div>
+
+            <div class="navbar-title">
+
+                <h4>
+
+                    ONGC Barricade Monitoring System
+
+                </h4>
+
+                <small>
+
+                    Enterprise Workflow Portal
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="navbar-right">
+
+            <span class="role-badge">
+
+                {{ current_user.role }}
+
+            </span>
+
+            <span class="user-chip">
+
+                <i class="fa-solid fa-user"></i>
+
+                {{ current_user.username }}
+
+            </span>
+
+            <a href="{{ url_for('notifications.notifications') }}"
+            class="btn btn-outline-primary position-relative">
+         
+             <i class="fa-solid fa-bell"></i>
+         
+             Notifications
+         
+             {% if unread_notifications > 0 %}
+         
+             <span
+                 class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         
+                 {{ unread_notifications }}
+         
+             </span>
+         
+             {% endif %}
+         
+         </a>
+
+            <a
+                href="{{ url_for('auth.logout') }}"
+                class="btn btn-danger btn-sm">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>

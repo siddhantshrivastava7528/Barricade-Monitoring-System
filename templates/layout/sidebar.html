@@ -1,0 +1,100 @@
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <i class="fa-solid fa-industry"></i>
+
+        <div>
+
+            <h5 class="mb-0">ONGC</h5>
+
+            <small>Barricade Monitoring</small>
+
+        </div>
+
+    </div>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-menu">
+
+        <a href="{{ url_for('home.home') }}" class="{% if request.endpoint == 'home.home' %}active{% endif %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+        {% if current_user.role in ["User", "Admin"] %}
+
+        <a href="{{ url_for('barricade.new_request') }}" class="{% if request.endpoint == 'barricade.new_request' %}active{% endif %}">
+
+            <i class="fa-solid fa-plus-circle"></i>
+
+            <span>New Request</span>
+
+        </a>
+
+        <a href="{{ url_for('barricade.my_requests') }}" class="{% if request.endpoint == 'barricade.my_requests' %}active{% endif %}">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            <span>My Requests</span>
+
+        </a>
+
+        {% endif %}
+
+        {% if current_user.role == "Committee" %}
+
+        <a href="{{ url_for('committee.dashboard') }}" class="{% if request.endpoint == 'committee.dashboard' %}active{% endif %}">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Committee Dashboard</span>
+
+        </a>
+
+        {% endif %}
+        {% if current_user.role == "Head Security" %}
+
+        <li class="nav-item">
+        
+        <a
+        class="nav-link"
+        
+        href="{{ url_for('security.dashboard') }}">
+        
+        🛡 Head Security Dashboard
+        
+        </a>
+        
+        </li>
+        
+        {% endif %}
+        {% if current_user.role == "Admin" %}
+
+        <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>Admin Dashboard</span>
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="sidebar-footer">
+
+        Logged in as
+
+        <br>
+
+        <strong>{{ current_user.username }}</strong>
+
+    </div>
+
+</div>

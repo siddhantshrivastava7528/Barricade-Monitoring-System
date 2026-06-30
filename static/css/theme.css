@@ -1,0 +1,255 @@
+/* ==========================================
+   ONGC Enterprise Theme
+========================================== */
+
+:root{
+
+    /* Brand */
+
+    --primary:#0F766E;
+    --primary-dark:#115E59;
+    --primary-light:#14B8A6;
+
+    /* Status */
+
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+    --info:#3B82F6;
+
+    /* Background */
+
+    --bg:#F3F6FA;
+
+    --surface:#FFFFFF;
+
+    --surface-2:#F8FAFC;
+
+    /* Navigation */
+
+    --navbar:#FFFFFF;
+
+    --sidebar:#1E293B;
+
+    /* Text */
+
+    --text:#1E293B;
+
+    --text-light:#64748B;
+
+    /* Border */
+
+    --border:#E2E8F0;
+
+    /* Shadow */
+
+    --shadow:
+
+        0 8px 24px rgba(15,23,42,.08);
+
+    --shadow-hover:
+
+        0 12px 36px rgba(15,23,42,.15);
+
+    --radius:18px;
+
+}
+
+body.dark{
+
+    --bg:#0F172A;
+
+    --surface:#1E293B;
+
+    --surface-2:#263548;
+
+    --navbar:#111827;
+
+    --sidebar:#111827;
+
+    --text:#F8FAFC;
+
+    --text-light:#CBD5E1;
+
+    --border:#334155;
+
+    --shadow:
+
+        0 10px 30px rgba(0,0,0,.35);
+
+    --shadow-hover:
+
+        0 14px 42px rgba(0,0,0,.45);
+
+}
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:'Inter',sans-serif;
+
+    transition:
+
+        background .35s,
+
+        color .35s;
+
+}
+
+h1{
+
+    font-size:44px;
+
+    font-weight:700;
+
+}
+
+h2{
+
+    font-size:36px;
+
+    font-weight:700;
+
+}
+
+h3{
+
+    font-size:28px;
+
+    font-weight:600;
+
+}
+
+h4{
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+h5{
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+p{
+
+    color:var(--text-light);
+
+}
+
+a{
+
+    text-decoration:none;
+
+    transition:.25s;
+
+}
+
+.card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.btn{
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.form-control,
+.form-select{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 0 0 .2rem rgba(20,184,166,.15);
+
+}
+
+.table{
+
+    color:var(--text);
+
+}
+
+.table th{
+
+    background:var(--surface-2);
+
+    color:var(--text);
+
+}
+
+.table td{
+
+    color:var(--text);
+
+}
+

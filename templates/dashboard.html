@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ── Page Header ── -->
+<div class="dashboard-header">
+    <h2>
+        <i class="fa-solid fa-gauge-high me-2" style="color: var(--teal);"></i>
+        Dashboard
+    </h2>
+    <p>Monitor barricade requests, approvals and progress across all assets.</p>
+    <hr class="header-rule">
+</div>
+
+{% if is_admin %}
+
+<!-- ══ ADMIN VIEW ══ -->
+
+<!-- KPI Grid -->
+<div class="kpi-grid mb-4">
+
+    <div class="kpi-card kpi-total">
+        <div class="kpi-icon-wrap">
+            <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <div class="kpi-title">Total Requests</div>
+        <div class="kpi-number">{{ total_requests }}</div>
+    </div>
+
+    <div class="kpi-card kpi-pending">
+        <div class="kpi-icon-wrap">
+            <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <div class="kpi-title">Pending</div>
+        <div class="kpi-number">{{ pending }}</div>
+    </div>
+
+    <div class="kpi-card kpi-assigned">
+        <div class="kpi-icon-wrap">
+            <i class="fa-solid fa-user-check"></i>
+        </div>
+        <div class="kpi-title">Assigned</div>
+        <div class="kpi-number">{{ assigned }}</div>
+    </div>
+
+    <div class="kpi-card kpi-progress">
+        <div class="kpi-icon-wrap">
+            <i class="fa-solid fa-spinner"></i>
+        </div>
+        <div class="kpi-title">In Progress</div>
+        <div class="kpi-number">{{ in_progress }}</div>
+    </div>
+
+    <div class="kpi-card kpi-completed">
+        <div class="kpi-icon-wrap">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="kpi-title">Completed</div>
+        <div class="kpi-number">{{ completed }}</div>
+    </div>
+
+</div>
+
+<!-- Filter Panel -->
+<div class="panel">
+    <div class="panel-header">
+        <i class="fa-solid fa-sliders"></i>
+        <h5>Filter Requests</h5>
+    </div>
+    <div class="panel-body">
+        <form method="GET">
+
+            <!-- Search -->
+            <div class="filter-grid filter-grid-top mb-3">
+                <div>
+                    <label class="form-label">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background:var(--surface);border-color:var(--border);border-right:none;">
+                            <i class="fa-solid fa-magnifying-glass text-muted" style="font-size:13px;"></i>
+                        </span>
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            style="border-left:none;"
+                            placeholder="Search by Request No, Location or Village…"
+                            value="{{ search }}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Department / Status / Priority -->
+            <div class="filter-grid filter-grid-middle mb-3">
+
+                <div>
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-select">
+                        <option value="">All Departments</option>
+                        {% for dept in ["Mechanical","Electrical","Civil","Production","Instrumentation","HSE","Security","Finance","IT"] %}
+                        <option value="{{ dept }}" {% if department_filter==dept %}selected{% endif %}>{{ dept }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        {% for s in ["Pending","Assigned","In Progress","Work Completed","Pending Security Approval","Completed","Rejected"] %}
+                        <option value="{{ s }}" {% if status_filter==s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="form-label">Priority</label>
+                    <select name="priority" class="form-select">
+                        <option value="">All Priorities</option>
+                        {% for p in ["High","Medium","Low"] %}
+                        <option value="{{ p }}" {% if priority_filter==p %}selected{% endif %}>{{ p }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Date range -->
+            <div class="filter-grid filter-grid-dates mb-4">
+                <div>
+                    <label class="form-label">From Date</label>
+                    <input type="date" name="from_date" class="form-control" value="{{ from_date }}">
+                </div>
+                <div>
+                    <label class="form-label">To Date</label>
+                    <input type="date" name="to_date" class="form-control" value="{{ to_date }}">
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-search me-1"></i> Apply Filters
+                </button>
+                <a href="{{ url_for('home.home') }}" class="btn btn-secondary">
+                    <i class="fas fa-rotate-left me-1"></i> Reset
+                </a>
+                <a href="{{ url_for('home.export_excel') }}" class="btn btn-export">
+                    <i class="fa-solid fa-file-excel"></i> Export to Excel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Requests Table -->
+<div class="panel">
+    <div class="panel-header">
+        <i class="fa-solid fa-table-list"></i>
+        <h5>Recent Requests</h5>
+    </div>
+    <div class="panel-body" style="padding: 0;">
+        <div style="overflow-x: auto;">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Request No</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for request in requests %}
+                <tr>
+                    <td><span class="req-no">{{ request.request_number }}</span></td>
+                    <td>
+                        <i class="fa-solid fa-location-dot me-1" style="color:var(--teal);font-size:12px;"></i>
+                        {{ request.location_name }}
+                    </td>
+                    <td>
+                        {% if request.priority == "High" %}
+                            <span class="badge priority-high">&#9650; High</span>
+                        {% elif request.priority == "Medium" %}
+                            <span class="badge priority-medium">&#9644; Medium</span>
+                        {% else %}
+                            <span class="badge priority-low">&#9660; Low</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if request.status == "Pending" %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% elif request.status == "Assigned" %}
+                            <span class="status-badge status-assigned">Assigned</span>
+                        {% elif request.status == "In Progress" %}
+                            <span class="status-badge status-progress">In Progress</span>
+                        {% elif request.status == "Work Completed" %}
+                            <span class="status-badge status-progress">Work Completed</span>
+                        {% elif request.status == "Pending Security Approval" %}
+                            <span class="status-badge status-security">Pending Security Approval</span>
+                        {% elif request.status == "Completed" %}
+                            <span class="status-badge status-completed">Completed</span>
+                        {% elif request.status == "Rejected" %}
+                            <span class="status-badge status-rejected">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ request.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ url_for('barricade.request_details', request_id=request.id) }}"
+                               class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-eye me-1"></i>View
+                            </a>
+
+                            {% if request.status == "Pending" %}
+                                {% if request.is_assigned %}
+                                    <a href="{{ url_for('barricade.request_details', request_id=request.id) }}"
+                                       class="btn btn-info btn-sm">
+                                        <i class="fa-solid fa-binoculars me-1"></i>Monitor
+                                    </a>
+                                {% else %}
+                                    <a href="{{ url_for('admin.assign_committee', request_id=request.id) }}"
+                                       class="btn btn-warning btn-sm">
+                                        <i class="fa-solid fa-user-plus me-1"></i>Assign
+                                    </a>
+                                {% endif %}
+                            {% elif request.status == "Completed" %}
+                                <span class="status-badge status-completed">
+                                    <i class="fa-solid fa-check"></i> Done
+                                </span>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+{% else %}
+
+<!-- ══ NON-ADMIN VIEW ══ -->
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="dashboard-card kpi-card kpi-pending">
+            <div class="kpi-icon-wrap"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="kpi-title">Pending</div>
+            <div class="kpi-number">{{ pending }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card kpi-card kpi-progress">
+            <div class="kpi-icon-wrap"><i class="fa-solid fa-spinner"></i></div>
+            <div class="kpi-title">In Progress</div>
+            <div class="kpi-number">{{ in_progress }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card kpi-card kpi-completed">
+            <div class="kpi-icon-wrap"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="kpi-title">Completed</div>
+            <div class="kpi-number">{{ completed }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card kpi-card" style="border-top: 4px solid #EF4444;">
+            <div class="kpi-icon-wrap" style="background:#FEE2E2;color:#EF4444;">
+                <i class="fa-solid fa-ban"></i>
+            </div>
+            <div class="kpi-title">Rejected</div>
+            <div class="kpi-number" style="color:#EF4444;">{{ rejected }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <h5>My Recent Requests</h5>
+    </div>
+    <div class="panel-body" style="padding: 0;">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Request No</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for request in requests %}
+                <tr>
+                    <td><span class="req-no">{{ request.request_number }}</span></td>
+                    <td>
+                        <i class="fa-solid fa-location-dot me-1" style="color:var(--teal);font-size:12px;"></i>
+                        {{ request.location_name }}
+                    </td>
+                    <td>
+                        {% if request.status == "Pending" %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% elif request.status == "Assigned" %}
+                            <span class="status-badge status-assigned">Assigned</span>
+                        {% elif request.status == "In Progress" %}
+                            <span class="status-badge status-progress">In Progress</span>
+                        {% elif request.status == "Work Completed" %}
+                            <span class="status-badge status-progress">Work Completed</span>
+                        {% elif request.status == "Pending Security Approval" %}
+                            <span class="status-badge status-security">Pending Security Approval</span>
+                        {% elif request.status == "Completed" %}
+                            <span class="status-badge status-completed">Completed</span>
+                        {% elif request.status == "Rejected" %}
+                            <span class="status-badge status-rejected">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ request.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

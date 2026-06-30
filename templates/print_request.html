@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+
+Barricade Request
+
+</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+
+body{
+
+    margin:40px;
+    background:white;
+    color:black;
+
+}
+
+h2{
+
+    text-align:center;
+    margin-bottom:5px;
+
+}
+
+h5{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+table{
+
+    width:100%;
+
+}
+
+th{
+
+    width:30%;
+    background:#f5f5f5;
+
+}
+
+.signature{
+
+    margin-top:70px;
+
+}
+
+.signature td{
+
+    text-align:center;
+
+}
+
+@media print{
+
+button{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>
+
+ONGC Barricade Monitoring System
+
+</h2>
+
+<h5>
+
+Barricade Request Report
+
+</h5>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Request Number</th>
+
+<td>{{ request.request_number }}</td>
+
+</tr>
+
+<tr>
+
+<th>Request Date</th>
+
+<td>{{ request.request_date }}</td>
+
+</tr>
+
+<tr>
+
+<th>Location</th>
+
+<td>{{ request.location_name }}</td>
+
+</tr>
+
+<tr>
+
+<th>District</th>
+
+<td>{{ request.district }}</td>
+
+</tr>
+
+<tr>
+
+<th>Division</th>
+
+<td>{{ request.revenue_division }}</td>
+
+</tr>
+
+<tr>
+
+<th>Mandal</th>
+
+<td>{{ request.mandal }}</td>
+
+</tr>
+
+<tr>
+
+<th>Village</th>
+
+<td>{{ request.village }}</td>
+
+</tr>
+
+<tr>
+
+<th>Priority</th>
+
+<td>{{ request.priority }}</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>{{ request.status }}</td>
+
+</tr>
+
+<tr>
+
+<th>Issue Description</th>
+
+<td>{{ request.issue_description }}</td>
+
+</tr>
+
+{% if assignment %}
+
+<tr>
+
+<th>Assigned To</th>
+
+<td>{{ assignment.chairperson }}</td>
+
+</tr>
+
+<tr>
+
+<th>Assigned By</th>
+
+<td>{{ assignment.assigned_by.username }}</td>
+
+</tr>
+
+<tr>
+
+<th>Assigned On</th>
+
+<td>{{ assignment.assigned_on.strftime("%d-%m-%Y %H:%M") }}</td>
+
+</tr>
+
+<tr>
+
+<th>Due Date</th>
+
+<td>{{ assignment.due_date }}</td>
+
+</tr>
+
+<tr>
+
+<th>Committee Members</th>
+
+<td>{{ assignment.committee_members or "-" }}</td>
+
+</tr>
+
+<tr>
+
+<th>Remarks</th>
+
+<td>{{ assignment.remarks or "-" }}</td>
+
+</tr>
+
+{% endif %}
+
+</table>
+
+<table class="signature">
+
+<tr>
+
+<td>
+
+____________________
+
+<br>
+
+Requestor
+
+</td>
+
+<td>
+
+____________________
+
+<br>
+
+Committee Member
+
+</td>
+
+<td>
+
+____________________
+
+<br>
+
+Admin
+
+</td>
+
+</tr>
+
+</table>
+
+<div class="text-center mt-5">
+
+<button
+class="btn btn-primary"
+onclick="window.print()">
+
+Print
+
+</button>
+
+</div>
+
+<script>
+
+window.onload=function(){
+
+window.print();
+
+}
+
+</script>
+
+</body>
+
+</html>

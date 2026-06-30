@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Python cache
+.pytest_cache/
+
+# MySQL
+*.db
+
+# Logs
+*.log
+
+# Uploaded files (optional)
+uploads/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Environment
+instance/*.db
+
+# Compiled
+*.egg-info/
+
+# Python build
+build/
+dist/
+
+# Secrets
+.env
+
+list.csv
+
+offline_packages/
