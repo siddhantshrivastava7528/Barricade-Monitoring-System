@@ -49,7 +49,6 @@ python app.py
 
 ## Roles
 
-- Super Admin
 - Admin
 - Committee
 - Employee
